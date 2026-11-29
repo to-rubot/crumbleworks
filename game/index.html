@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRUMBLEWORKS — Build it. Wreck it. A physics sandbox</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1526; color: #eef2f7;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { height: 50px; flex: 0 0 50px; display: flex; align-items: center; gap: 14px; padding: 0 14px;
+    background: #131f38; border-bottom: 2px solid #7ee0c2; }
+  header h1 { font-size: 19px; margin: 0; letter-spacing: 0.4px; }
+  header h1 b { color: #ffd166; }
+  header .tag { font-size: 12.5px; color: #9fb4c7; }
+  header .spacer { flex: 1; }
+  header button, aside button { background: #22314f; color: #eef2f7; border: 1px solid #3c5074;
+    border-radius: 8px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+  header button:hover, aside button:hover { background: #2c4066; }
+  main { flex: 1; display: flex; min-height: 0; }
+  aside { width: 158px; flex: 0 0 158px; background: #101b30; border-right: 1px solid #2b3c5c;
+    padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+  aside h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: #7ee0c2; margin: 10px 0 4px; }
+  aside h2:first-child { margin-top: 0; }
+  aside button { text-align: left; width: 100%; }
+  aside button.active { background: #7ee0c2; color: #0d1526; border-color: #7ee0c2; font-weight: 700; }
+  aside label { font-size: 12px; color: #9fb4c7; display: block; margin-top: 8px; }
+  aside input[type="range"] { width: 100%; accent-color: #7ee0c2; }
+  aside .help { font-size: 11.5px; line-height: 1.55; color: #8fa3ba; margin-top: 10px; }
+  aside .help b { color: #eef2f7; }
+  #stage { flex: 1; position: relative; min-width: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🧱 <b>CRUMBLEWORKS</b></h1>
+  <span class="tag">Build it. Wreck it. — an original physics sandbox</span>
+  <span class="spacer"></span>
+  <button id="btn-launch" title="Launch the rocket cart / nudge the domino ball (F)">🚀 LAUNCH</button>
+  <button id="btn-slow" title="Slow motion">🐢 Slow-mo</button>
+  <button id="btn-pause" title="Pause (Space)">⏸ Pause</button>
+  <button id="btn-sound" title="Mute (M)">🔊 Sound</button>
+  <button id="btn-clear" title="Clear everything (C)">🧹 Clear</button>
+</header>
+<main>
+  <aside aria-label="Build and spawn toolbar">
+    <h2>Tools</h2>
+    <button data-tool="drag">🖐 Drag / throw</button>
+    <button data-tool="link">🪢 Rope link</button>
+    <button data-tool="spring">🌀 Spring link</button>
+    <button data-tool="balloon">🎈 Balloon</button>
+    <button data-tool="blast">💥 Blast click</button>
+    <button data-tool="erase">🧽 Eraser</button>
+    <h2>Spawn</h2>
+    <button data-tool="crate">📦 Crate</button>
+    <button data-tool="ball">🔴 Ball</button>
+    <button data-tool="plank">🪵 Plank</button>
+    <button data-tool="beam">📏 Steel beam</button>
+    <button data-tool="wheel">🎡 Wheel</button>
+    <button data-tool="tri">🔺 Wedge</button>
+    <button data-tool="rocket">🚀 Rocket block</button>
+    <button data-tool="bomb">💣 Bomb (fused!)</button>
+    <h2>Scenes</h2>
+    <button data-scene="tower">🏰 Tower &amp; Ball</button>
+    <button data-scene="cart">🏎 Rocket Cart</button>
+    <button data-scene="domino">🎲 Domino Run</button>
+    <button data-scene="balloons">🎈 Balloon Lift</button>
+    <h2>World</h2>
+    <label for="grav">Gravity</label>
+    <input id="grav" type="range" min="0" max="2" step="0.05" value="1">
+    <label for="wind">Wind</label>
+    <input id="wind" type="range" min="-400" max="400" step="10" value="0">
+    <p class="help"><b>Goal:</b> knock the golden ★ to the ground — any way you can build it.<br>
+    <b>Drag</b> the wrecking ball back and let go. <b>Rope</b>: click two parts to tie them.
+    <b>F</b> fires the cart rocket, <b>G</b> flips gravity, <b>Space</b> pauses.</p>
+  </aside>
+  <div id="stage">
+    <canvas id="game" aria-label="CRUMBLEWORKS physics sandbox: build structures from crates, planks, wheels, ropes, balloons, rockets and bombs, and knock the golden star to the ground"></canvas>
+    <p id="status" role="status" aria-live="polite"></p>
+  </div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
